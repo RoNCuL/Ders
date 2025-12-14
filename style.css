@@ -1,0 +1,493 @@
+/* ===== CSS Variables ===== */
+:root {
+    --primary: #f59e0b;
+    --primary-dark: #d97706;
+    --primary-light: #fbbf24;
+    --secondary: #6366f1;
+    --secondary-dark: #4f46e5;
+    --bg-dark: #1e1b4b;
+    --bg-card: #ffffff;
+    --text-dark: #1f2937;
+    --text-light: #6b7280;
+    --border: #e5e7eb;
+    --success: #10b981;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --radius: 12px;
+}
+
+/* ===== Reset & Base ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    color: var(--text-dark);
+}
+
+/* ===== App Container ===== */
+.app-container {
+    display: flex;
+    min-height: 100vh;
+    gap: 24px;
+    padding: 24px;
+}
+
+/* ===== Settings Panel ===== */
+.settings-panel {
+    width: 380px;
+    flex-shrink: 0;
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.panel-header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: white;
+    padding: 24px;
+    text-align: center;
+}
+
+.panel-header h1 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 4px;
+}
+
+.panel-header .subtitle {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.settings-form {
+    padding: 24px;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.form-section {
+    margin-bottom: 20px;
+    padding: 16px;
+    background: #f8fafc;
+    border-radius: 8px;
+    border-left: 4px solid var(--primary);
+}
+
+.section-title {
+    font-size: 0.95rem;
+    color: var(--text-dark);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--text-dark);
+    font-size: 0.95rem;
+}
+
+.form-group select,
+.form-group input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: all 0.2s ease;
+    background: white;
+}
+
+.form-group select:focus,
+.form-group input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
+}
+
+.form-group input::placeholder {
+    color: var(--text-light);
+}
+
+/* ===== Buttons ===== */
+.button-group {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.btn-primary,
+.btn-secondary {
+    flex: 1;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: white;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4);
+}
+
+.btn-secondary {
+    background: var(--secondary);
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: var(--secondary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+}
+
+.btn-icon {
+    font-size: 1.2rem;
+}
+
+/* ===== Preview Panel ===== */
+.preview-panel {
+    flex: 1;
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.preview-header {
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.preview-header h2 {
+    font-size: 1.2rem;
+    color: var(--text-dark);
+}
+
+.preview-hint {
+    font-size: 0.85rem;
+    color: var(--text-light);
+}
+
+.preview-content {
+    flex: 1;
+    padding: 24px;
+    overflow-y: auto;
+    background: #f9fafb;
+}
+
+/* ===== Empty State ===== */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    text-align: center;
+    color: var(--text-light);
+}
+
+.empty-icon {
+    font-size: 4rem;
+    margin-bottom: 16px;
+    opacity: 0.5;
+}
+
+.empty-state p {
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+}
+
+.empty-hint {
+    font-size: 0.9rem !important;
+    opacity: 0.7;
+}
+
+/* ===== Worksheet Styles ===== */
+.worksheet {
+    background: white;
+    padding: 32px;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.worksheet-header {
+    margin-bottom: 24px;
+    border-bottom: 2px solid var(--text-dark);
+    padding-bottom: 16px;
+}
+
+.worksheet-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.worksheet-title h3 {
+    font-size: 1.3rem;
+    color: var(--text-dark);
+}
+
+.teacher-name {
+    font-size: 0.9rem;
+    color: var(--text-light);
+}
+
+.student-info {
+    display: flex;
+    gap: 24px;
+}
+
+.student-field {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.student-field label {
+    font-weight: 600;
+}
+
+.student-field .line {
+    width: 180px;
+    border-bottom: 1px solid var(--text-dark);
+}
+
+.worksheet-instruction {
+    margin-bottom: 24px;
+    font-size: 1rem;
+    color: var(--text-dark);
+}
+
+/* ===== Problems Grid ===== */
+.problems-grid {
+    display: grid;
+    gap: 24px;
+}
+
+.problems-grid.cols-2 {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.problems-grid.cols-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.problems-grid.cols-4 {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.problems-grid.cols-5 {
+    grid-template-columns: repeat(5, 1fr);
+}
+
+/* ===== Problem Card - Vertical Layout ===== */
+.problem-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    padding: 12px;
+    background: #fafafa;
+    border-radius: 8px;
+    font-family: 'Courier New', monospace;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.problem-card .number1 {
+    text-align: right;
+    min-width: 60px;
+}
+
+.problem-card .operation-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 2px solid var(--text-dark);
+    padding-bottom: 4px;
+    width: 100%;
+    justify-content: flex-end;
+}
+
+.problem-card .operator {
+    color: var(--text-dark);
+}
+
+.problem-card .number2 {
+    text-align: right;
+}
+
+.problem-card .answer-line {
+    margin-top: 8px;
+    min-height: 24px;
+    width: 100%;
+    text-align: right;
+    color: var(--success);
+}
+
+/* ===== Problem Card - Horizontal Layout ===== */
+.problem-card.horizontal {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    background: transparent;
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--border);
+}
+
+.problem-card.horizontal .number1,
+.problem-card.horizontal .number2 {
+    min-width: auto;
+}
+
+.problem-card.horizontal .operation-row {
+    border: none;
+    padding: 0;
+    width: auto;
+    justify-content: flex-start;
+}
+
+.problem-card.horizontal .equals {
+    margin: 0 8px;
+}
+
+.problem-card.horizontal .answer-line {
+    margin: 0;
+    min-width: 80px;
+    border-bottom: 1px solid var(--text-dark);
+    text-align: center;
+}
+
+/* ===== Answer Key ===== */
+.answer-key {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 2px dashed var(--border);
+}
+
+.answer-key h4 {
+    font-size: 1.1rem;
+    margin-bottom: 16px;
+    color: var(--text-dark);
+}
+
+.answer-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 8px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9rem;
+}
+
+.answer-item {
+    padding: 4px 8px;
+    background: #f0fdf4;
+    border-radius: 4px;
+    color: var(--success);
+}
+
+/* ===== Print Styles ===== */
+.print-area {
+    display: none;
+}
+
+@media print {
+    body {
+        background: white;
+        padding: 0;
+        margin: 0;
+    }
+
+    .app-container {
+        display: none;
+    }
+
+    .print-area {
+        display: block;
+        padding: 20px;
+    }
+
+    .worksheet {
+        box-shadow: none;
+        border: none;
+        padding: 0;
+        max-width: 100%;
+    }
+
+    .problem-card {
+        background: transparent;
+        page-break-inside: avoid;
+    }
+
+    .answer-key {
+        page-break-before: always;
+    }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1024px) {
+    .app-container {
+        flex-direction: column;
+    }
+
+    .settings-panel {
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .button-group {
+        flex-direction: column;
+    }
+
+    .student-info {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .problems-grid.cols-5 {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .problems-grid.cols-4 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

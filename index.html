@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Çarpma İşlemi Ödev Hazırlayıcı</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Settings Panel -->
+        <div class="settings-panel">
+            <div class="panel-header">
+                <h1>🧮 Çarpma Ödev Hazırlayıcı</h1>
+                <p class="subtitle">İlkokul matematik çalışma kağıdı oluşturucu</p>
+            </div>
+
+            <div class="settings-form">
+                <!-- ÇARPILAN (Üstteki Sayı) Ayarları -->
+                <div class="form-section">
+                    <h3 class="section-title">📐 Çarpılan (Üstteki Sayı)</h3>
+
+                    <div class="form-group">
+                        <label for="carpilanDigits">1. Çarpılan Kaç Basamaklı Olsun?</label>
+                        <select id="carpilanDigits">
+                            <option value="1">1 Basamaklı (1-9)</option>
+                            <option value="2" selected>2 Basamaklı (10-99)</option>
+                            <option value="3">3 Basamaklı (100-999)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="carpilanMaxDigit">2. Çarpılanda En Büyük Rakam Kaç Olsun?</label>
+                        <select id="carpilanMaxDigit">
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9" selected>9</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- ÇARPAN (Alttaki Sayı) Ayarları -->
+                <div class="form-section">
+                    <h3 class="section-title">✖️ Çarpan (Alttaki Sayı)</h3>
+
+                    <div class="form-group">
+                        <label for="carpanDigits">3. Çarpan Kaç Basamaklı Olsun?</label>
+                        <select id="carpanDigits">
+                            <option value="1">1 Basamaklı (1-9)</option>
+                            <option value="2" selected>2 Basamaklı (10-99)</option>
+                            <option value="3">3 Basamaklı (100-999)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="carpanMaxDigit">4. Çarpanda En Büyük Rakam Kaç Olsun?</label>
+                        <select id="carpanMaxDigit">
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9" selected>9</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Diğer Ayarlar -->
+                <div class="form-section">
+                    <h3 class="section-title">⚙️ Diğer Ayarlar</h3>
+
+                    <div class="form-group">
+                        <label for="problemCount">5. Kaç Soru Olsun?</label>
+                        <select id="problemCount">
+                            <option value="10">10 Soru</option>
+                            <option value="15">15 Soru</option>
+                            <option value="20">20 Soru</option>
+                            <option value="25">25 Soru</option>
+                            <option value="30" selected>30 Soru</option>
+                            <option value="40">40 Soru</option>
+                            <option value="50">50 Soru</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="showAnswers">6. Cevap Anahtarı Olsun mu?</label>
+                        <select id="showAnswers">
+                            <option value="no" selected>Hayır</option>
+                            <option value="yes">Evet</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="layout">7. İşlem Düzeni Nasıl Olsun?</label>
+                        <select id="layout">
+                            <option value="vertical" selected>Alt Alta İşlem</option>
+                            <option value="horizontal-2">Yan Yana 2 Sütun</option>
+                            <option value="horizontal-3">Yan Yana 3 Sütun</option>
+                            <option value="horizontal-4">Yan Yana 4 Sütun</option>
+                            <option value="horizontal-5">Yan Yana 5 Sütun</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="teacherName">8. Öğretmen Adı:</label>
+                        <input type="text" id="teacherName" placeholder="Adınızı girin...">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentName">9. Öğrenci Adı Alanı:</label>
+                        <select id="studentName">
+                            <option value="yes" selected>Göster</option>
+                            <option value="no">Gizle</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button id="generateBtn" class="btn-primary">
+                        <span class="btn-icon">📝</span>
+                        Ödev Hazırla
+                    </button>
+                    <button id="printBtn" class="btn-secondary">
+                        <span class="btn-icon">🖨️</span>
+                        Yazdır
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Preview Panel -->
+        <div class="preview-panel">
+            <div class="preview-header">
+                <h2>Önizleme</h2>
+                <span class="preview-hint">Ayarları yapıp "Ödev Hazırla" butonuna tıklayın</span>
+            </div>
+            <div class="preview-content" id="previewContent">
+                <div class="empty-state">
+                    <div class="empty-icon">📄</div>
+                    <p>Henüz ödev oluşturulmadı</p>
+                    <p class="empty-hint">Sol panelden ayarları yapıp<br>"Ödev Hazırla" butonuna tıklayın</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Print Area (Hidden) -->
+    <div id="printArea" class="print-area"></div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
